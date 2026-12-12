@@ -1,28 +1,30 @@
-# Pforte – Identität, Zugang und Geheimnisse
+# Portcullis – Identität, Zugang und Geheimnisse
+
+> **Name:** Fallgatter der Burg: entscheidet, wer und was hereinkommt. (Arbeitstitel bis 12.12.2026: Pforte)
 
 > Status: **Entwurf** (Specs zur Freigabe, kein Code) · Querschnitt der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-04, `sdlc-plattform/docs/dienstidentitaeten.md`, Übersicht 7.2 „Geheimnisse“ · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
 
 ## In einfachen Worten
 
-Die Pforte regelt, wer in der Kette was darf. Menschen melden sich einmal an (Single Sign-on über Entra ID) und haben überall die Rollen aus ihren Gruppen. Jeder Dienst und jede CI-Pipeline hat eine eigene, zeitlich begrenzte Identität statt eines gemeinsamen, ewig gültigen Tokens. Geheimnisse werden rotiert, und Rechte werden regelmäßig überprüft. Die Pforte ist kein eigener Login-Server. Sie liefert die Konfiguration, die Bibliotheken und die Prüfungen, damit jedes Projekt Anmeldung gleich und richtig macht.
+Die Portcullis regelt, wer in der Kette was darf. Menschen melden sich einmal an (Single Sign-on über Entra ID) und haben überall die Rollen aus ihren Gruppen. Jeder Dienst und jede CI-Pipeline hat eine eigene, zeitlich begrenzte Identität statt eines gemeinsamen, ewig gültigen Tokens. Geheimnisse werden rotiert, und Rechte werden regelmäßig überprüft. Die Portcullis ist kein eigener Login-Server. Sie liefert die Konfiguration, die Bibliotheken und die Prüfungen, damit jedes Projekt Anmeldung gleich und richtig macht.
 
-**Beispiel:** Rampe will `release.deployed` an company-mcp senden. Statt des geteilten `X-Company-Mcp-Token` holt sie per Client Credentials ein Token für die App „Rampe“ mit der Rolle `events.write`, gültig 60 Minuten. company-mcp prüft Signatur, Ablauf und Rolle und schreibt „App Rampe“ ins Audit. In der CI tauscht der Werkbank-Workflow sein GitHub-OIDC-Token gegen ein solches Token. Dafür liegt kein Geheimnis im Repo.
+**Beispiel:** Slipway will `release.deployed` an company-mcp senden. Statt des geteilten `X-Company-Mcp-Token` holt sie per Client Credentials ein Token für die App „Slipway“ mit der Rolle `events.write`, gültig 60 Minuten. company-mcp prüft Signatur, Ablauf und Rolle und schreibt „App Slipway“ ins Audit. In der CI tauscht der Foundry-Workflow sein GitHub-OIDC-Token gegen ein solches Token. Dafür liegt kein Geheimnis im Repo.
 
-## Was die Pforte macht und was nicht
+## Was die Portcullis macht und was nicht
 
 | Macht | Macht nicht |
 |---|---|
 | Rollenkatalog der Kette (Mensch und Dienst) als Code, Abbildung Entra-Gruppen → Anwendungsrollen | Eigenes Benutzerverzeichnis oder eigener Identity Provider (kein Keycloak, WS-04) |
 | App-Registrierungen und App-Rollen als Infrastruktur-Code (OpenTofu, Provider `azuread`) | Feinrechte in Anwendungen (bleiben dort: `AccessScope`, Projektrollen) |
 | Bibliotheken: Spring-Starter `sdlc-security`, Python-Paket `sdlc_auth` | Netzwerk-Sicherheit, Firewall |
-| CI-Föderation (GitHub/GitLab OIDC → Entra, ohne Geheimnis) | Scans nach geleakten Geheimnissen (Schild) |
+| CI-Föderation (GitHub/GitLab OIDC → Entra, ohne Geheimnis) | Scans nach geleakten Geheimnissen (Aegis) |
 | Geheimnis-Konvention, Inventar mit Besitzern, Rotation, Widerruf | |
 | Mock-IdP für lokal und Golden Path; Fail-fast gegen lokales Login in Produktion | |
 | Rezertifizierung der Zugriffe (vierteljährlich), `access.review_completed` | |
 
 ## Stellung in der Kette
 
-Pforte steht nicht in der Reihenfolge, sie trägt alle Übergaben: Jeder Pfeil im Kettenbild (`sdlc-plattform/docs/sdlc-kette.md`) ist ein Aufruf mit einer Pforte-Identität und einer App-Rolle.
+Portcullis steht nicht in der Reihenfolge, sie trägt alle Übergaben: Jeder Pfeil im Kettenbild (`sdlc-plattform/docs/sdlc-kette.md`) ist ein Aufruf mit einer Portcullis-Identität und einer App-Rolle.
 
 ## Specs
 

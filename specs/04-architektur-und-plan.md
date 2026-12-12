@@ -1,4 +1,4 @@
-# Pforte 04: Architektur und Umsetzungsplan
+# Portcullis 04: Architektur und Umsetzungsplan
 
 Status: Entwurf · 12.12.2026
 
@@ -12,22 +12,22 @@ Status: Entwurf · 12.12.2026
 | Python-Integration | `msal`/`authlib` + PyJWT, dünnes Paket |
 | Lokaler IdP | `ghcr.io/navikt/mock-oauth2-server` |
 | Secret-Speicher | GitHub Environments (CI), Docker Secrets (Compose-Server), Azure Key Vault (bei Azure-Betrieb) |
-| Rezertifizierung | Entra Access Reviews, falls lizenziert; sonst eigener Bericht `pforte review` über Microsoft Graph |
+| Rezertifizierung | Entra Access Reviews, falls lizenziert; sonst eigener Bericht `portcullis review` über Microsoft Graph |
 
 ## Aufbau
 
 ```
-pforte/
+portcullis/
   catalog/roles.yaml, catalog/apps.yaml, catalog/secrets.yaml
   infra/                    # OpenTofu: Apps, App-Rollen, Gruppen, föderierte Credentials
   java/sdlc-security/       # Spring-Boot-Starter + Tests
   python/sdlc_auth/         # Paket + Tests
   mock-idp/compose.yml, mock-idp/config.json
-  src/pforte/               # CLI: check (Katalog), secrets check, review, render (Tofu-Variablen aus Katalog)
+  src/portcullis/               # CLI: check (Katalog), secrets check, review, render (Tofu-Variablen aus Katalog)
   templates/                # github-federation.yml, gitlab-federation.yml
 ```
 
-Der Katalog ist die Quelle. `pforte render` erzeugt daraus die OpenTofu-Variablen und die Mock-IdP-Konfiguration, damit lokal und Entra dieselben Rollen haben.
+Der Katalog ist die Quelle. `portcullis render` erzeugt daraus die OpenTofu-Variablen und die Mock-IdP-Konfiguration, damit lokal und Entra dieselben Rollen haben.
 
 ## Meilensteine
 
@@ -35,7 +35,7 @@ Der Katalog ist die Quelle. `pforte render` erzeugt daraus die OpenTofu-Variable
 |---|---|---|
 | M0 | Specs frei, Rollenkatalog mit Spec 20-rollen abgestimmt, Repo | Katalog von Security und Portfolio freigegeben |
 | M1 | Mock-IdP, `sdlc-security` und `sdlc_auth` gegen Mock, company-mcp als erster Empfänger mit `events.write`/`events.read`; je Absender ein eigenes statisches Token als Zwischenschritt | AK-2, AK-3, AK-4 grün gegen Mock im Golden Path |
-| M2 | Entra-Mandant, OpenTofu für Apps und Rollen, CI-Föderation für Werkbank und Rampe | AK-5, AK-6 grün; keine statischen Geheimnisse mehr in Werkbank-Workflows |
+| M2 | Entra-Mandant, OpenTofu für Apps und Rollen, CI-Föderation für Foundry und Slipway | AK-5, AK-6 grün; keine statischen Geheimnisse mehr in Foundry-Workflows |
 | M3 | SSO für alle Oberflächen, Gruppen-Synchronisation zu Git-Teams, Rezertifizierung, Token-Exchange für Agenten, Legacy-Tokens aus | AK-1, AK-7 grün; `SDLC_LEGACY_SERVICE_TOKEN_ENABLED=false` überall |
 
 ## Abhängigkeiten
