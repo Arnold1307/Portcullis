@@ -10,6 +10,8 @@ Die Portcullis regelt, wer in der Kette was darf. Menschen melden sich einmal an
 
 **Beispiel:** Slipway will `release.deployed` an company-mcp senden. Statt des geteilten `X-Company-Mcp-Token` holt sie per Client Credentials ein Token für die App „Slipway“ mit der Rolle `events.write`, gültig 60 Minuten. company-mcp prüft Signatur, Ablauf und Rolle und schreibt „App Slipway“ ins Audit. In der CI tauscht der Foundry-Workflow sein GitHub-OIDC-Token gegen ein solches Token. Dafür liegt kein Geheimnis im Repo.
 
+Für Beobachter gelten zusätzlich die getrennten Rollen `events.read` (mit Typfilter) und `events.read.all` (ungefilterter Feed, nur Tidemark/Auditor). Als Übergang sind diese beiden Scopes am 18.12. lokal in company-mcp-Service-Tokens hinterlegt; das ist keine Portcullis-/OIDC-Implementierung und ersetzt weder Entra-App-Registrierungen noch CI-Föderation.
+
 ## Was die Portcullis macht und was nicht
 
 | Macht | Macht nicht |
