@@ -2,6 +2,10 @@
 
 > **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Portcullis ist ein Querschnitt der SDLC-Kette.
 
+> **Lokale Testkonten:** Nicht anwendbar: Portcullis ist als Identitaets- und
+> Zugriffskonvention, nicht als Login-Server geplant. Es gibt noch keine
+> ausfuehrbare Anwendung oder Login-Seite.
+
 Portcullis soll gemeinsame Identitäts- und Zugriffskonventionen für Menschen, Dienste und CI bereitstellen: Rollen als Code, kurzlebige Dienstidentitäten, Föderation und Regeln für Geheimnisse. Entra ID ist als Identity Provider vorgesehen; Portcullis ist kein eigener Login-Server.
 
 ![Geplanter Portcullis-Ablauf](docs/overview.svg)
