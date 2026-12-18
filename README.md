@@ -5,6 +5,7 @@
 > **Lokale Testkonten:** Nicht anwendbar: Portcullis ist als Identitaets- und
 > Zugriffskonvention, nicht als Login-Server geplant. Es gibt noch keine
 > ausfuehrbare Anwendung oder Login-Seite.
+> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
 
 Portcullis soll gemeinsame Identitäts- und Zugriffskonventionen für Menschen, Dienste und CI bereitstellen: Rollen als Code, kurzlebige Dienstidentitäten, Föderation und Regeln für Geheimnisse. Entra ID ist als Identity Provider vorgesehen; Portcullis ist kein eigener Login-Server.
 
