@@ -7,7 +7,8 @@ Status: Entwurf · 12.12.2026 · Erweitert die Tabelle aus WS-04 A-3 um die Phas
 | App-Rolle | Empfänger (prüft) | Absender | Ersetzt / Bemerkung |
 |---|---|---|---|
 | `events.write` | company-mcp Ereignisspeicher | alle Dienste und Pipelines, die Ereignisse senden | geteiltes `X-Company-Mcp-Token` |
-| `events.read` | company-mcp Ereignis-Feed (neu) | Lodestar, Keystone, ACTOR, Sentinel, Phoenix, Aegis, Slipway, Tidemark, SpecLab, ai-learning, company-brain | neu |
+| `events.read` | company-mcp Ereignis-Feed (mit Typfilter) | Lodestar, Keystone, ACTOR, Sentinel, Phoenix, Aegis, Slipway, Tidemark, SpecLab, ai-learning, company-brain | neu; Übergangsscope in company-mcp |
+| `events.read.all` | company-mcp Ereignis-Feed (alle Ereignistypen) | Tidemark, Auditor | neu; Übergangsscope in company-mcp |
 | `llm.invoke` | company-mcp Gateway | alle Dienste mit Modellaufrufen | geteiltes Token |
 | `ledger.write` | company-mcp | Agenten-Laufzeit | Token `POST /analytics/kosten` |
 | `spec.import` | ACTOR, ai-learning, Prüfstand | SpecLab | ACTOR-Token Spec-Import |
