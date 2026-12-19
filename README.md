@@ -26,3 +26,9 @@ Geplant sind ein Spring-Boot-4.1-Starter, `sdlc_auth`, OpenTofu und ein Mock-OID
 - [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md)
 - [Rollenkatalog und Schnittstellen](specs/03-rollenkatalog-und-schnittstellen.md)
 - [Architektur und Umsetzungsplan](specs/04-architektur-und-plan.md)
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)

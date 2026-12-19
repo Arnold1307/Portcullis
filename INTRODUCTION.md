@@ -17,3 +17,9 @@ Es gibt hier derzeit nur Specs. Mock-IdP, Bibliotheken und Befehle wie `portcull
 Portcullis ist als Identitäts- und Zugriffskonvention geplant, nicht als
 Anmeldedienst. Es gibt keine lokalen Benutzerkonten oder ausführbare Mock-IdP-
 Tests; siehe [docs/local-demo.md](docs/local-demo.md).
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
