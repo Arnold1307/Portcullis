@@ -35,3 +35,8 @@ Die [Projektübersicht](overview.svg) ist informativ; bei Unstimmigkeiten müsse
 
 Die [Demo](local-demo.md) zeigt, was lokal läuft. Portcullis spezifiziert Identität/Zugang/Geheimnisse; konkrete Laufzeitkontrollen müssen später im implementierenden Dienst verifiziert werden.
 
+## Git-Historie und Pull Requests
+
+Für freigegebene Historienbereinigungen gilt die lokale
+[Checkliste](../.agents/skills/git-historienbereinigung/SKILL.md): Zugangsdaten zuerst
+sperren oder rotieren, Referenzen und Sicherungen prüfen und GitHub-PR-Refs gesondert behandeln.
