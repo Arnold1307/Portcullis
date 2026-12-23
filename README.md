@@ -1,34 +1,63 @@
-# Portcullis – Identität, Zugang und Geheimnisse
+# Portcullis – Geheimnisse und Rollen
 
-> **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Portcullis ist ein Querschnitt der SDLC-Kette.
+> **Findet Standardpasswörter und vergessene Geheimnisse und zeigt dabei nie einen Wert an.**
 
-> **Lokale Testkonten:** Nicht anwendbar: Portcullis ist als Identitaets- und
-> Zugriffskonvention, nicht als Login-Server geplant. Es gibt noch keine
-> ausfuehrbare Anwendung oder Login-Seite.
-> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
+Kaum ein Team weiß, welche Geheimnisse es braucht, wem sie gehören und wann sie zuletzt erneuert wurden. Portcullis liest Workflows, Compose- und Spring-Dateien, vergleicht sie mit einem Inventar und meldet überfällige Rotationen.
 
-Portcullis soll gemeinsame Identitäts- und Zugriffskonventionen für Menschen, Dienste und CI bereitstellen: Rollen als Code, kurzlebige Dienstidentitäten, Föderation und Regeln für Geheimnisse. Entra ID ist als Identity Provider vorgesehen; Portcullis ist kein eigener Login-Server.
+Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Querschnitt der SDLC-Kette · MIT
 
-![Geplanter Portcullis-Ablauf](docs/overview.svg)
+## In zwei Minuten ausprobieren
 
-## Geplanter Umfang
+Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
 
-- Rollen und App-Registrierungen verwalten sowie Java- und Python-Integrationen bereitstellen.
-- CI-Identitäten föderieren; Geheimnisse inventarisieren, rotieren und Zugriffe regelmäßig überprüfen.
-- Einen Mock-IdP für lokale Entwicklung und den Golden Path bereitstellen.
+```bash
+git clone https://github.com/Arnold1307/Portcullis.git && cd Portcullis
+pip install -e ".[test]"
+python demo/run_demo.py     # erfundene Daten, Ergebnis in out/demo
+```
 
-Geplant sind ein Spring-Boot-4.1-Starter, `sdlc_auth`, OpenTofu und ein Mock-OIDC-Server. Der Entra-Mandant ist eine offene Voraussetzung; der Mock ist geplant, nicht in diesem Repository vorhanden. Die am 18.12. lokal in company-mcp hinterlegten Übergangsscopes `events.read` und `events.read.all` sind keine Portcullis- oder OIDC-Implementierung.
+Im eigenen Repo:
 
-## Einstieg und Dokumentation
+```bash
+portcullis scan .
+```
 
-- [Einführung und Onboarding](INTRODUCTION.md)
-- [Vision und Abgrenzung](specs/01-vision-und-abgrenzung.md)
-- [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md)
-- [Rollenkatalog und Schnittstellen](specs/03-rollenkatalog-und-schnittstellen.md)
-- [Architektur und Umsetzungsplan](specs/04-architektur-und-plan.md)
+## Befehle
 
-## Engineering-Leitfaden und Agenten
+| Befehl | Zweck |
+|---|---|
+| `portcullis scan <repos…> [--inventory …]` | benötigte Geheimnisse, Standardpasswörter und Abweichungen zum Inventar |
+| `portcullis init <repos…>` | Inventar aus den Funden vorbereiten |
+| `portcullis check` | Rotation und Rollenkatalog prüfen; Agenten dürfen keine Freigaberolle haben |
+| `portcullis owner <NAME>` | Wem gehört dieses Geheimnis? |
+| `portcullis review --members …` | Liste zur Bestätigung aller Zugriffe |
 
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Exit-Codes: `0` in Ordnung, `1` Befund, `2` Fehler im Aufruf oder in einer Datei.
+
+**Nachgewiesen:** Auf den eigenen Repos fand `scan` 37 Zeilen mit Standardwerten. ACTOR, company-mcp und ai-learning lehnen ihre Standardwerte im Produktivprofil ab.
+
+## In GitHub Actions
+
+```yaml
+permissions: { contents: read }
+steps:
+  - uses: actions/checkout@v7
+  - uses: Arnold1307/Portcullis@main     # für den Betrieb auf einen Commit festlegen
+    with:
+      args: scan .
+```
+
+## Grenzen
+
+- Sucht Namen und Standardwerte, keine Geheimnisse im Code. Dafür gibt es Gitleaks, zum Beispiel über `aegis scan`.
+- Kein Login-Server und keine Bibliotheken für Dienstidentitäten, anders als in den Specs.
+- Der Rollenkatalog in `catalog/roles.yaml` ist ein Vorschlag und noch nicht freigegeben.
+- Ein gewollter lokaler Standardwert braucht am Zeilenende `# portcullis:allow <Grund>`.
+
+## Mehr
+
+- [Einführung](INTRODUCTION.md) und [Demo im Detail](docs/local-demo.md)
+- [Engineering-Leitfaden](docs/engineering-guide.md) und [Agent-Anweisungen](AGENTS.md)
+- [Zielbild als Grafik](docs/overview.svg). Es zeigt mehr, als heute umgesetzt ist.
+- Specs: [01](specs/01-vision-und-abgrenzung.md), [02](specs/02-anforderungen.md), [03](specs/03-rollenkatalog-und-schnittstellen.md), [04](specs/04-architektur-und-plan.md). Sie beschreiben das Ziel; bei Abweichungen gilt der Code und der Abschnitt „Grenzen“.
+- Alle Werkzeuge zusammen: `python chain-demo/run.py` in [sdlc-plattform](https://github.com/Arnold1307/sdlc-plattform)
