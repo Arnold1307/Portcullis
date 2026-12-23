@@ -6,6 +6,12 @@ Kaum ein Team weiß, welche Geheimnisse es braucht, wem sie gehören und wann si
 
 Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Querschnitt der SDLC-Kette · MIT
 
+## So sieht es aus
+
+![Portcullis-Demo: Standardpasswort gefunden, Rotation überfällig](docs/screenshots/demo.png)
+
+**Was du siehst:** `scan` findet ein Standardpasswort und nennt Datei und Zeile, aber nie den Wert. Nach der Korrektur entsteht ein Inventar, und `check` meldet eine überfällige Rotation. Alle Daten sind erfunden.
+
 ## In zwei Minuten ausprobieren
 
 Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
@@ -53,6 +59,13 @@ steps:
 - Kein Login-Server und keine Bibliotheken für Dienstidentitäten, anders als in den Specs.
 - Der Rollenkatalog in `catalog/roles.yaml` ist ein Vorschlag und noch nicht freigegeben.
 - Ein gewollter lokaler Standardwert braucht am Zeilenende `# portcullis:allow <Grund>`.
+
+## Mitwirken und Sicherheit
+
+- **`main` ist geschützt.** Nur der Inhaber `Arnold1307` kann dort pushen oder Pull Requests mergen. Force-Push und Löschen von `main` sind für alle gesperrt.
+- **Änderungen von anderen** laufen über einen eigenen Branch oder Fork und einen Pull Request. Zuständig für das Review ist laut [CODEOWNERS](.github/CODEOWNERS) der Inhaber.
+- **Keine Geheimnisse ins Repo.** `.env`-Dateien und private Schlüssel sind per `.gitignore` ausgeschlossen; Secret Scanning mit Push Protection ist eingeschaltet.
+- **Sicherheitslücken** bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Mehr
 
