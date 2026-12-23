@@ -1,25 +1,20 @@
-# Einführung in Portcullis
+# Einstieg in Portcullis
 
-Portcullis soll Identität und grobe App-Rollen über die SDLC-Kette vereinheitlichen. Feinrechte auf Daten und Objekten bleiben Aufgabe der jeweiligen Anwendung.
+Findet Standardpasswörter und vergessene Geheimnisse und zeigt dabei nie einen Wert an.
 
-![Geplanter Portcullis-Ablauf](docs/overview.svg)
+1. Die Demo starten: `python demo/run_demo.py`. Sie zeigt den guten und den schlechten Fall.
+2. Das Werkzeug auf ein eigenes Repo loslassen: `portcullis scan .`.
+3. Bei Interesse in die CI nehmen, siehe [README](README.md#in-github-actions).
 
-## Erste Schritte
+Was Portcullis nicht kann, steht im [README unter Grenzen](README.md#grenzen).
 
-1. Lies [Vision und Abgrenzung](specs/01-vision-und-abgrenzung.md), insbesondere die Rolle von Entra ID und die Grenzen zu Anwendungen und Aegis.
-2. Die [Anforderungen](specs/02-anforderungen.md) erklären Dienstidentitäten, CI-Föderation, Geheimnisrotation und den Übergang von statischen Tokens.
-3. Im [Rollenkatalog](specs/03-rollenkatalog-und-schnittstellen.md) stehen geplante Sender, Empfänger und App-Rollen; der [Umsetzungsplan](specs/04-architektur-und-plan.md) nennt Mandant und Meilensteine.
+## Aufbau
 
-Es gibt hier derzeit nur Specs. Mock-IdP, Bibliotheken und Befehle wie `portcullis review` sind geplant und noch nicht verfügbar.
+Code in `src/portcullis/`, Tests in `tests/`:
 
-## Lokale Testdaten
+- `catalog.py`: Inventar der Geheimnisse und Rollenkatalog. Beides sind Dateien, geändert wird per Pull Request.
+- `cli.py`: Geheimnisse und Rollen im Blick. Exit-Codes: 0 in Ordnung, 1 Befund, 2 Fehler.
+- `usage.py`: Findet Geheimnisse, die ein Repo braucht. Liest Namen und Fundorte, gibt nie Werte aus.
 
-Portcullis ist als Identitäts- und Zugriffskonvention geplant, nicht als
-Anmeldedienst. Es gibt keine lokalen Benutzerkonten oder ausführbare Mock-IdP-
-Tests; siehe [docs/local-demo.md](docs/local-demo.md).
-
-## Engineering-Leitfaden und Agenten
-
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Die [Specs](specs/) beschreiben das Zielbild und sind weiter gefasst als der Code. Regeln für Änderungen stehen im
+[Engineering-Leitfaden](docs/engineering-guide.md).

@@ -1,0 +1,35 @@
+# Rollenkatalog der SDLC-Kette (specs/03-rollenkatalog-und-schnittstellen.md).
+# Vorschlag: noch nicht von Security freigegeben. Änderungen nur per Pull Request.
+responsibilities:
+  portfolio:       { group: sdlc-portfolio }
+  po:              { group: sdlc-po }
+  architektur:     { group: sdlc-architektur }
+  security:        { group: sdlc-security }
+  release_manager: { group: sdlc-release }
+  betrieb:         { group: sdlc-betrieb }
+  auditor:         { group: sdlc-auditor }
+
+app_roles:
+  events.write:       { receiver: company-mcp }
+  events.read:        { receiver: company-mcp }
+  events.read.all:    { receiver: company-mcp }
+  llm.invoke:         { receiver: company-mcp }
+  incident.close:     { receiver: company-mcp }
+  spec.import:        { receiver: actor }
+  handoff.write:      { receiver: actor }
+  release.gate.read:  { receiver: speclab }
+  idea.handoff:       { receiver: speclab }
+  wiki.update:        { receiver: company-brain }
+  review.request:     { receiver: company-brain }
+
+apps:
+  lodestar:      { kind: service, app_roles: [events.write, events.read, idea.handoff, llm.invoke] }
+  speclab:       { kind: service, app_roles: [events.write, events.read, spec.import, llm.invoke] }
+  actor:         { kind: service, app_roles: [events.write, events.read, wiki.update, llm.invoke] }
+  actor-agent:   { kind: agent,   app_roles: [llm.invoke] }
+  pruefstand:    { kind: service, app_roles: [events.write, handoff.write, review.request, llm.invoke] }
+  company-brain: { kind: service, app_roles: [events.write, events.read, llm.invoke] }
+  ai-learning:   { kind: service, app_roles: [events.read, llm.invoke] }
+  slipway:       { kind: service, app_roles: [events.write, events.read, release.gate.read] }
+  phoenix:       { kind: service, app_roles: [events.read, incident.close, handoff.write] }
+  tidemark:      { kind: service, app_roles: [events.read.all] }

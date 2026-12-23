@@ -1,11 +1,14 @@
-# Portcullis: lokaler Testumfang
+# Portcullis: Demo und lokale Daten
 
-Weiterführende Projekt- und Änderungsregeln: [Engineering- und Spezifikationsleitfaden](engineering-guide.md).
+```bash
+pip install -e ".[test]"
+python demo/run_demo.py
+pytest
+```
 
-Portcullis ist als Satz gemeinsamer Identitäts- und Zugriffskonventionen
-geplant, nicht als eigener Login-Server. Das Repository enthält noch keine
-ausführbare Anwendung, Mock-IdP-Tests oder lokalen Benutzerkonten.
+Die Demo nutzt nur erfundene Daten (`example.org`) und schreibt nach `out/demo`. Der Ordner wird bei jedem Lauf neu
+angelegt und nicht eingecheckt. Weicht ein Schritt vom erwarteten Exit-Code ab, bricht sie ab; die CI führt sie deshalb mit aus.
 
-Es gibt daher weder eine Login-Seite noch einen authentifizierten Screenshot.
-Der aktuelle Stand ist in den [Specs](../specs/) und in der
-[INTRODUCTION](../INTRODUCTION.md) beschrieben.
+Es gibt keine Anwendung mit Login und daher keine Testkonten.
+
+Regeln für Änderungen: [Engineering-Leitfaden](engineering-guide.md) · [README](../README.md)

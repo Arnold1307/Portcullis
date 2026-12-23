@@ -2,7 +2,15 @@
 
 ## Zweck und aktueller Stand
 
-Portcullis beschreibt Identität, Zugang und Geheimnisse in der SDLC-Plattform. Der [README-Status](../README.md) kennzeichnet das Repository als Spezifikationsentwurf; es gibt keine ausführbare Authentifizierungsanwendung. Rollen und Abläufe in den Specs sind deshalb nicht als vorhandene Berechtigungen zu verstehen.
+Portcullis ist ein Kommandozeilen-Werkzeug in Python (`src/portcullis/`) mit Tests und Demo. Die Specs beschreiben ein weiter gefasstes Zielbild. Was davon fehlt oder bewusst anders gelöst ist, steht im [README unter Grenzen](../README.md#grenzen).
+
+## Regeln für den Code
+
+- Python 3.12, so wenig Abhängigkeiten wie möglich. Fertige Werkzeuge aufrufen, nicht nachbauen.
+- Neues Verhalten zuerst als Test. `pytest` und `python demo/run_demo.py` müssen grün sein.
+- Fehlt ein Beleg, ist das Ergebnis „nicht belegt“, nie „in Ordnung“.
+- Fremde Eingaben nie durch eine Shell geben, Geheimnisse und Personendaten nie ausgeben.
+- Neue oder geänderte Ereignisse brauchen Schema und Fixture in `sdlc-contracts`.
 
 ## Verbindliche Dokumente
 
@@ -21,9 +29,9 @@ Die [Projektübersicht](overview.svg) ist informativ; bei Unstimmigkeiten müsse
 2. Für jede Rollen- oder Zugriffsänderung Akteur, Ressource, Aktion und Verantwortungsgrenze bestimmen.
 3. Anforderungen, Rollenkatalog, Schnittstellen und Architektur synchronisieren; bestehende IDs und Begriffe erhalten.
 4. Geheimnisse niemals in Beispielen oder Konfigurationen hinterlegen. Zugangsdaten, konkrete Nutzer und ausgeführte Authentifizierungsabläufe nicht erfinden.
-5. Links prüfen und `git diff --check` ausführen; dieses Repo hat keine Laufzeit für Authentifizierungstests.
+5. Links prüfen, `pytest`, `python demo/run_demo.py` und `git diff --check` ausführen.
 
 ## Abgrenzung
 
-Der [lokale Testumfang](local-demo.md) dokumentiert, dass derzeit kein lokales Konto oder Login bereitsteht. Portcullis spezifiziert Identität/Zugang/Geheimnisse; konkrete Laufzeitkontrollen müssen später im implementierenden Dienst verifiziert werden.
+Die [Demo](local-demo.md) zeigt, was lokal läuft. Portcullis spezifiziert Identität/Zugang/Geheimnisse; konkrete Laufzeitkontrollen müssen später im implementierenden Dienst verifiziert werden.
 
