@@ -9,10 +9,10 @@ description = "Inventar fuer Geheimnisse und Rollen, abgeglichen mit dem Code"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
-dependencies = ["PyYAML>=6"]
+dependencies = ["PyYAML>=6.0.5"]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+test = ["pytest>=9.2"]
 
 [project.scripts]
 portcullis = "portcullis.cli:main"
