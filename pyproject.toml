@@ -7,7 +7,7 @@ name = "sdlc-portcullis"
 version = "0.1.0"
 description = "Inventar fuer Geheimnisse und Rollen, abgeglichen mit dem Code"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-Proprietary"
 requires-python = ">=3.12"
 dependencies = ["PyYAML>=6"]
 
